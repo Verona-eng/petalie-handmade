@@ -167,17 +167,17 @@
     </div>
 
     <script>
-        const GALLERIES = [
-            { id: 'skladem', folder: 'skladem', prefix: 'skladem', title: 'Kousek skladem', badge: 'Skladem', badgeClass: 'skladem', max: 50 },
-            { id: 'vzory', folder: 'vzory', prefix: 'vzory', title: 'Vzor na přání', badge: 'Vzor', max: 80 },
-            { id: 'vanoce', folder: 'vanoce', prefix: 'vanoce', title: 'Vánoční aranžmá', badge: 'Vánoce', max: 120 },
-            { id: 'valentyn', folder: 'valentyn', prefix: 'valentyn', title: 'Valentýnský kousek', badge: 'Valentýn', max: 60 },
-            { id: 'velikonoce', folder: 'velikonoce', prefix: 'velikonoce', title: 'Velikonoční aranžmá', badge: 'Velikonoce', max: 60 },
-            { id: 'dusicky', folder: 'dusicky', prefix: 'dusicky', title: 'Pietní aranžmá', badge: 'Dušičky', price: 'Cena od 199 Kč', max: 120 },
-            { id: 'celorocni', folder: 'celorocni', prefix: 'celorocni', title: 'Celoroční věnec / vazba', badge: 'Celoroční', max: 100 },
-            { id: 'svatby', folder: 'svatby', prefix: 'svatby', title: 'Svatební dekorace', badge: 'Svatby', max: 100 },
-            { id: 'narozeniny', folder: 'narozeniny', prefix: 'narozeniny', title: 'Narozeninový dárek', badge: 'Narozeniny', price: 'Cena od 499 Kč', max: 100 }
-        ];
+       const GALLERIES = [
+  { id: 'skladem', folder: 'skladem', prefix: 'skladem', title: 'Kousek skladem', badge: 'Skladem', badgeClass: 'skladem', max: 2 },
+  { id: 'vzory', folder: 'vzory', prefix: 'vzory', title: 'Vzor na přání', badge: 'Vzor', max: 2 },
+  { id: 'vanoce', folder: 'vanoce', prefix: 'vanoce', title: 'Vánoční aranžmá', badge: 'Vánoce', max: 38 },
+  { id: 'valentyn', folder: 'valentyn', prefix: 'valentyn', title: 'Valentýnský kousek', badge: 'Valentýn', max: 1 },
+  { id: 'velikonoce', folder: 'velikonoce', prefix: 'velikonoce', title: 'Velikonoční aranžmá', badge: 'Velikonoce', max: 1 },
+  { id: 'dusicky', folder: 'dusicky', prefix: 'dusicky', title: 'Pietní aranžmá', badge: 'Dušičky', price: 'Cena od 199 Kč', max: 36 },
+  { id: 'celorocni', folder: 'celorocni', prefix: 'celorocni', title: 'Celoroční věnec / vazba', badge: 'Celoroční', max: 47 },
+  { id: 'svatby', folder: 'svatby', prefix: 'svatby', title: 'Svatební dekorace', badge: 'Svatby', max: 16 },
+  { id: 'narozeniny', folder: 'narozeniny', prefix: 'narozeniny', title: 'Narozeninový dárek', badge: 'Narozeniny', price: 'Cena od 499 Kč', max: 11 }
+];
 
         GALLERIES.forEach(g => {
             const grid = document.querySelector(`#${g.id} .product-grid`);
@@ -199,7 +199,7 @@
                     </div>
                 `;
 const img = card.querySelector('img');
-img.addEventListener('error', () => { card.style.opacity = '0.4'; });
+img.addEventListener('error', () => { card.style.display = 'none'; });
 card.addEventListener('click', () => openLightbox(src, `${g.title} #${i}${g.price ? ` (${g.price})` : ''}`));
 grid.appendChild(card);
   }
