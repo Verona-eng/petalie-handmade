@@ -198,14 +198,12 @@
                         <div class="card-action">Zobrazit a poptat →</div>
                     </div>
                 `;
-             const img = card.querySelector('img');
-img.addEventListener('error', () => {
-  card.style.opacity = '0.4';
-});
+const img = card.querySelector('img');
+img.addEventListener('error', () => { card.style.opacity = '0.4'; });
 card.addEventListener('click', () => openLightbox(src, `${g.title} #${i}${g.price ? ` (${g.price})` : ''}`));
 grid.appendChild(card);
-            }
-        });
+  }
+});
 
 <script>
         const sections = document.querySelectorAll('section');
