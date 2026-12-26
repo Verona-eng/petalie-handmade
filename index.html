@@ -223,11 +223,8 @@
                     }
                 })
                 .catch(() => {
-                    const key = 'petalie_local_visits';
-                    const n = Number(localStorage.getItem(key) || '0') + 1;
-                    localStorage.setItem(key, String(n));
-                    if (el) el.textContent = `${n} (lokálně)`;
-                });
+    if (el) el.textContent = '0';
+  });
 
             const s = document.createElement('script');
             s.async = true;
