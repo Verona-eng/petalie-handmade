@@ -210,20 +210,31 @@
             }
         });
 
-        // Počítadlo návštěv (bez registrace, sdílené přes CounterAPI)
-        fetch('https://api.counterapi.dev/…/up')
-            .then(r => r.ok ? r.json() : Promise.reject())
-            .then(d => {
-                const el = document.getElementById('visit-count');
-                if (el && typeof d.count === 'number') el.textContent = d.count;
-            })
-            .catch(() => {
-                const key = 'petalie_local_visits';
-                const n = Number(localStorage.getItem(key) || '0') + 1;
-                localStorage.setItem(key, String(n));
-                const el = document.getElementById('visit-count');
-                if (el) el.textContent = `${n} (lokálně)`;
-            });
+      // Sdílené počítadlo návštěv (GoatCounter) + lokální záloha jen při výpadku
+        (function () {
+            const siteCode = 'petalie-handmade';
+            const el = document.getElementById('visit-count');
+
+            fetch(`https://${siteCode}.goatcounter.com/…son`)
+                .then(r => (r.ok ? r.json() : Promise.reject()))
+                .then(data => {
+                    if (el && data && data.count) {
+                        el.textContent = data.count;
+                    }
+                })
+                .catch(() => {
+                    const key = 'petalie_local_visits';
+                    const n = Number(localStorage.getItem(key) || '0') + 1;
+                    localStorage.setItem(key, String(n));
+                    if (el) el.textContent = `${n} (lokálně)`;
+                });
+
+            const s = document.createElement('script');
+            s.async = true;
+            s.dataset.goatcounter = `https://${siteCode}.goatcounter.com/…unt`;
+            s.src = 'https://gc.zgo.at/….js';
+            document.body.appendChild(s);
+        })();
 
         const sections = document.querySelectorAll('section');
         const navLinks = document.querySelectorAll('nav a');
