@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petalie Handmade | Ruční květiny &amp; svatební dekorace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/…400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --emerald-dark: #093b2a;
+            --emerald: #0f563d;
+            --emerald-mid: #1a6e50;
+            --gold: #d4b475;
+            --gold-soft: #ead6a8;
+            --bg: #f4f7f5;
+            --card-bg: #ffffff;
+            --text: #162620;
+            --text-light: #4e635b;
+            --border: #d5e0da;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Hlavička v duchu zelené vizitky */
+        header {
+            background:
+                radial-gradient(circle at 12% 50%, rgba(212, 180, 117, 0.14), transparent 36%),
+                linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 55%, var(--emerald-dark) 100%);
+            color: #fff;
+            text-align: center;
+            padding: 3.2rem 1.2rem;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        header .logo-script {
+            font-family: 'Alex Brush', cursive;
+            font-size: 4.6rem;
+            color: #fff;
+            line-height: 1;
+            margin-bottom: 0.35rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        header .logo-sub {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--gold-soft);
+            margin-bottom: 0.65rem;
+            font-weight: 500;
+        }
+
+        header .main-line {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: #f3f7f5;
+            margin-bottom: 0.45rem;
+        }
+
+        header .tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.65rem;
+            color: var(--gold-soft);
+            margin-bottom: 1.6rem;
+        }
+
+        .quick-contact-bar {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-contact {
+            background-color: rgba(9, 59, 42, 0.85);
+            color: #fff;
+            text-decoration: none;
+            padding: 0.7rem 1.25rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid var(--gold);
+            transition: all 0.25s ease;
+        }
+
+        .btn-contact:hover {
+            background-color: var(--gold);
+            color: var(--emerald-dark);
+        }
+
+        /* Navigace */
+        nav {
+            background-color: var(--emerald-dark);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 12px rgba(9, 59, 42, 0.22);
+            border-bottom: 1px solid rgba(212, 180, 117, 0.45);
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+
+        nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: flex-start;
+            padding: 0.55rem 1rem;
+            max-width: 1240px;
+            margin: 0 auto;
+            gap: 0.45rem;
+        }
+
+        @media (min-width: 960px) {
+            .nav-container {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+        nav a {
+            color: var(--gold-soft);
+            text-decoration: none;
+            padding: 0.55rem 0.9rem;
+            font-size: 0.82rem;
+            font-weight: 500;
+            border-radius: 20px;
+            transition: all 0.2s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--gold);
+            color: var(--emerald-dark);
+            font-weight: 600;
+        }
+
+        /* Hlavní obsah */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.2rem 1rem;
+        }
+
+        .info-box {
+            background-color: var(--card-bg);
+            border-left: 5px solid var(--emerald);
+            border-top: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 1.4rem 1.6rem;
+            border-radius: 6px;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 4px 16px rgba(9, 59, 42, 0.05);
+        }
+
+        .info-box h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.45rem;
+            color: var(--emerald-dark);
+            margin-bottom: 0.45rem;
+        }
+
+        .info-box p {
+            font-size: 0.92rem;
+            color: var(--text-light);
+        }
+
+        section {
+            margin-bottom: 3.8rem;
+            scroll-margin-top: 76px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+            padding-bottom: 0.7rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.1rem;
+            font-weight: 600;
+            color: var(--emerald-dark);
+            letter-spacing: 0.5px;
+        }
+
+        .section-header p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .section-price {
+            display: inline-block;
+            margin-top: 0.45rem;
+            background-color: var(--emerald-dark);
+            color: var(--gold-soft);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.28rem 0.9rem;
+            border-radius: 20px;
+            border: 1px solid var(--gold);
+        }
+
+        .section-price-note {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            margin-top: 0.35rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.4rem;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(9, 59, 42, 0.06);
+            border: 1px solid var(--border);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(9, 59, 42, 0.12);
+        }
+
+        .img-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%;
+            background-color: #e6eee9;
+            overflow: hidden;
+        }
+
+        .img-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+        }
+
+        .product-card:hover .img-wrapper img {
+            transform: scale(1.04);
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: var(--emerald-dark);
+            color: var(--gold-soft);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.28rem 0.7rem;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 180, 117, 0.55);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge.skladem {
+            background-color: var(--emerald-mid);
+            color: #fff;
+        }
+
+        .card-body {
+            padding: 1.1rem;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--emerald-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .card-price {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--emerald-mid);
+            margin-bottom: 0.4rem;
+        }
+
+        .card-desc {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 0.75rem;
+        }
+
+        .card-action {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--emerald);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-top: 1px solid var(--border);
+            padding-top: 0.7rem;
+        }
+
+        /* Patička */
+        footer {
+            background: linear-gradient(135deg, var(--emerald-dark) 0%, #06271c 100%);
+            color: #e6efe9;
+            padding: 3.5rem 1rem 2rem;
+            border-top: 3px solid var(--gold);
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 2.3rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-col h3 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--gold-soft);
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(212, 180, 117, 0.35);
+            padding-bottom: 0.4rem;
+        }
+
+        .footer-col p {
+            font-size: 0.9rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 0.9rem;
+        }
+
+        .social-btn {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            padding: 0.55rem 0.95rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.84rem;
+            border: 1px solid rgba(212, 180, 117, 0.55);
+            transition: all 0.25s ease;
+        }
+
+        .social-btn:hover {
+            background-color: var(--gold);
+            color: var(--emerald-dark);
+        }
+
+        .qr-section {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .qr-card {
+            background-color: #fff;
+            padding: 0.5rem;
+            border-radius: 6px;
+            width: 104px;
+            text-align: center;
+            border: 2px solid var(--gold);
+        }
+
+        .qr-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .qr-card span {
+            color: var(--emerald-dark);
+            font-size: 0.68rem;
+            font-weight: 700;
+            display: block;
+            margin-top: 0.25rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.6rem;
+            border-top: 1px solid rgba(212, 180, 117, 0.25);
+            font-size: 0.78rem;
+            color: var(--gold-soft);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(6, 28, 20, 0.93);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 1rem;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 75vh;
+            border-radius: 6px;
+            border: 2px solid var(--gold);
+            object-fit: contain;
+        }
+
+        .lightbox-caption {
+            color: #fff;
+            margin-top: 1rem;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .lightbox-action-btn {
+            margin-top: 1rem;
+            background-color: var(--gold);
+            color: var(--emerald-dark);
+            text-decoration: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            color: var(--gold-soft);
+            font-size: 2.5rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        @media (max-width: 600px) {
+            header .logo-script { font-size: 3.4rem; }
+            header .tagline { font-size: 1.35rem; }
+            .product-grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 0.8rem; }
+            .card-body { padding: 0.8rem; }
+            .card-desc { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-script">Petalie</div>
+        <div class="logo-sub">Handmade</div>
+        <div class="main-line">Ruční květiny &amp; svatební dekorace</div>
+        <div class="tagline">Tvořím srdcem pro vaše krásné chvíle.</div>
+
+        <div class="quick-contact-bar">
+            <a href="tel:+420702018597" class="btn-contact">📞 702 018 597</a>
+            <a href="sms:+420702018597?body=Dobry%20den,%20mam%20zajem%20o%20vyrobek%20Petalie..." class="btn-contact">💬 SMS (preferujeme)</a>
+            <a href="mailto:petalie@seznam.cz" class="btn-contact">✉️ petalie@seznam.cz</a>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#skladem" class="active">Skladem</a>
+            <a href="#vzory">Vzory</a>
+            <a href="#vanoce">Vánoce</a>
+            <a href="#valentyn">Valentýn</a>
+            <a href="#velikonoce">Velikonoce</a>
+            <a href="#dusicky">Dušičky</a>
+            <a href="#celorocni">Celoroční</a>
+            <a href="#svatby">Svatby a svatební výzdoba</a>
+            <a href="#narozeniny">Narozeniny</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="info-box">
+            <h2>🌸 Jak objednávka funguje</h2>
+            <p>Jde o prezentační katalog ruční tvorby bez nákupního košíku. U výrobků na zakázku jde o ruční originály vyráběné přibližně ve stejném stylu, nikoliv úplně totožně. Pro zájem o kus skladem nebo domluvu zakázky napište SMS na <strong>702 018 597</strong>, e-mail na <strong>petalie@seznam.cz</strong> nebo zprávu na sítích.</p>
+        </div>
+
+        <section id="skladem">
+            <div class="section-header">
+                <h2>Skladem</h2>
+                <p>Hotové kusy ihned k odběru</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card" onclick="openLightbox('skladem/skladem1.jpg', 'Skladem – ukázka')">
+                    <div class="img-wrapper">
+                        <span class="badge skladem">Skladem</span>
+                        <img src="skladem/skladem1.jpg" alt="Výrobek skladem">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Kousek skladem</h3>
+                        <p class="card-desc">Připraveno k předání po domluvě.</p>
+                        <div class="card-action">Zobrazit a poptat →</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vzory">
+            <div class="section-header">
+                <h2>Vzory</h2>
+                <p>Inspirace na zakázku – každý kus je ruční originál přibližně ve stejném stylu</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card" onclick="openLightbox('vzory/vzory1.jpg', 'Vzor na zakázku – ruční originál')">
+                    <div class="img-wrapper">
+                        <span class="badge">Vzor</span>
+                        <img src="vzory/vzory1.jpg" alt="Vzor na zakázku">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Vzor na přání</h3>
+                        <p class="card-desc">Vyrobíme přibližně ve stejném stylu.</p>
+                        <div class="card-action">Zobrazit a poptat →</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vanoce">
+            <div class="section-header">
+                <h2>Vánoce</h2>
+                <p>Adventní věnce, svícny a zimní dekorace</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card" onclick="openLightbox('vanoce/vanoce1.jpg', 'Vánoční dekorace')">
+                    <div class="img-wrapper">
+                        <span class="badge">Vánoce</span>
+                        <img src="vanoce/vanoce1.jpg" alt="Vánoční dekorace">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Vánoční aranžmá</h3>
+                        <p class="card-desc">Ruční sváteční tvorba.</p>
+                        <div class="card-action">Zobrazit a poptat →</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="valentyn">
+            <div class="section-header">
+                <h2>Valentýn</h2>
+                <p>Romantické vazby a dárky ze srdce</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card" onclick="openLightbox('valentyn/valentyn1.jpg', 'Valentýnská dekorace')">
+                    <div class="img-wrapper">
+                        <span class="badge">Valentýn</span>
+                        <img src="valentyn/valentyn1.jpg" alt="Valentýnská dekorace">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Valentýnský kousek</h3>
+                        <p class="card-desc">Dárková vazba pro radost.</p>
+                        <div class="card-action">Zobrazit a poptat →</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="velikonoce">
+            <div class="section-header">
+                <h2>Velikonoce</h2>
+                <p>Jarní věnce a velikonoční výzdoba</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card" onclick="openLightbox('velikonoce/velikonoce1.jpg', 'Velikonoční dekorace')">
+                    <div class="img-wrapper">
+                        <span class="badge">Velikonoce</span>
+                        <img src="velikonoce/velikonoce1.jpg" alt="Velikonoční dekorace">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Velikonoční aranžmá</h3>
+                        <p class="card-desc">Svěží jarní detaily.</p>
+                        <div class="card-action">Zobrazit a poptat →</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dusicky">
+            <div class="section-header">
+                <h2>Dušičky</h2>
+                <p>Pietní vazby, srdce a aranžmá na památku</p>
+                <div class="section-price">Cena od 199 Kč</div>
+                <div class="section-price-note">Konečná cena závisí na velikosti a provedení.</div>
+            </div>
+            <div class="product-grid">
+                <div class="product-card" onclick="openLightbox('dusicky/dusicky1.jpg', 'Dušičková vazba (cena od 199 Kč)')">
+                    <div class="img-wrapper">
+                        <span class="badge">Dušičky</span>
+                        <img src="dusicky/dusicky1.jpg" alt="Dušičková vazba">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Pietní aranžmá</h3>
+                        <div class="card-price">Cena od 199 Kč</div>
+                        <p class="card-desc">Důstojná vzpomínková vazba.</p>
+                        <div class="card-action">Zobrazit a poptat →</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="celorocni">
+            <div class="section-header">
+                <h2>Celoroční</h2>
+                <p>Dekorace do bytu i na dveře po celý rok</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card" onclick="openLightbox('celorocni/celorocni1.jpg', 'Celoroční dekorace')">
+                    <div class="img-wrapper">
+                        <span class="badge">Celoroční</span>
+                        <img src="celorocni/celorocni1.jpg" alt="Celoroční dekorace">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Celoroční věnec / vazba</h3>
+                        <p class="card-desc">Nadčasové přírodní ladění.</p>
+                        <div class="card-action">Zobrazit a poptat →</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="svatby">
+            <div class="section-header">
+                <h2>Svatby a svatební výzdoba</h2>
+                <p>Květiny, slavobrány, tabule a doplňky pro svatební den</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card" onclick="openLightbox('svatby/svatby1.jpg', 'Svatby a svatební výzdoba')">
+                    <div class="img-wrapper">
+                        <span class="badge">Svatby</span>
+                        <img src="svatby/svatby1.jpg" alt="Svatby a svatební výzdoba">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Svatební dekorace</h3>
+                        <p class="card-desc">Na míru stylu svatby.</p>
+                        <div class="card-action">Zobrazit a poptat →</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="narozeniny">
+            <div class="section-header">
+                <h2>Narozeniny</h2>
+                <p>Originální dárkové aranžmá k narozeninám i výročím</p>
+                <div class="section-price">Cena od 499 Kč</div>
+                <div class="section-price-note">Konečná cena závisí na velikosti a provedení.</div>
+            </div>
+            <div class="product-grid">
+                <div class="product-card" onclick="openLightbox('narozeniny/narozeniny1.jpg', 'Narozeninové aranžmá (cena od 499 Kč)')">
+                    <div class="img-wrapper">
+                        <span class="badge">Narozeniny</span>
+                        <img src="narozeniny/narozeniny1.jpg" alt="Narozeninové aranžmá">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Narozeninový dárek</h3>
+                        <div class="card-price">Cena od 499 Kč</div>
+                        <p class="card-desc">Ručně tvořené překvapení.</p>
+                        <div class="card-action">Zobrazit a poptat →</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Petalie Handmade</h3>
+                <p>Ruční květiny &amp; svatební dekorace.</p>
+                <p>Tvořím srdcem pro vaše krásné chvíle.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Kontakt</h3>
+                <p>📞 <strong>702 018 597</strong> (preferujeme SMS)</p>
+                <p>✉️ <strong>petalie@seznam.cz</strong></p>
+            </div>
+            <div class="footer-col">
+                <h3>Sledujte nás</h3>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/…k/" target="_blank" rel="noopener" class="social-btn">Facebook Petalie</a>
+                    <a href="https://www.instagram.com/…e/" target="_blank" rel="noopener" class="social-btn">Instagram @petalie.handmade</a>
+                </div>
+                <div class="qr-section">
+                    <div class="qr-card">
+                        <img src="qr-facebook.png" alt="QR Facebook">
+                        <span>Facebook</span>
+                    </div>
+                    <div class="qr-card">
+                        <img src="qr-instagram.png" alt="QR Instagram">
+                        <span>Instagram</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Petalie Handmade · Tvořím srdcem pro vaše krásné chvíle.
+        </div>
+    </footer>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" class="lightbox-content" src="" alt="Detail výrobku">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+        <a href="sms:+420702018597?body=Dobry%20den,%20mam%20zajem%20o%20vyrobek%20Petalie." class="lightbox-action-btn" onclick="event.stopPropagation()">Napsat SMS: 702 018 597</a>
+    </div>
+
+    <script>
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav a');
+
+        window.addEventListener('scroll', () => {
+            let currentId = '';
+            sections.forEach(sec => {
+                const top = sec.offsetTop - 110;
+                if (window.scrollY >= top) {
+                    currentId = sec.getAttribute('id');
+                }
+            });
+            if (currentId) {
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+                });
+            }
+        });
+
+        function openLightbox(imgSrc, captionText) {
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox-caption').textContent = captionText;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+    </script>
+
+    <!-- MÍSTO PRO AUTOMATICKÉ MĚŘENÍ NÁVŠTĚVNOSTI -->
+</body>
+</html>
