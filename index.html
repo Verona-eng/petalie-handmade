@@ -199,12 +199,7 @@
                     </div>
                 `;
                 const img = card.querySelector('img');
-                img.addEventListener('error', () => {
-                    card.remove();
-                    grid.querySelectorAll('.product-card').forEach(el => {
-                        if (Number(el.dataset.idx) > i) el.remove();
-                    });
-                });
+           
                 card.addEventListener('click', () => openLightbox(src, `${g.title} #${i}${g.price ? ` (${g.price})` : ''}`));
                 grid.appendChild(card);
             }
