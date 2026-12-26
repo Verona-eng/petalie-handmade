@@ -215,20 +215,11 @@
             const siteCode = 'petalie-handmade';
             const el = document.getElementById('visit-count');
 
-            fetch(`https://${siteCode}.goatcounter.com/…son`)
-                .then(r => (r.ok ? r.json() : Promise.reject()))
-                .then(data => {
-                    if (el && data && data.count) {
-                        el.textContent = data.count;
-                    }
-                })
-                .catch(() => {
-    if (el) el.textContent = '0';
-  });
+            
 
             const s = document.createElement('script');
             s.async = true;
-            s.dataset.goatcounter = `https://${siteCode}.goatcounter.com/…unt`;
+            s.dataset.goatcounter = `https://${siteCode}.goatcounter.com/…count`;
             s.src = 'https://gc.zgo.at/….js';
             document.body.appendChild(s);
         })();
